@@ -1,0 +1,53 @@
+@host = http://localhost:5000
+@apiKey = secret-api-key
+
+### Health check (no auth required)
+GET {{host}}/health
+
+### Get all users
+GET {{host}}/api/users
+X-Api-Key: {{apiKey}}
+
+### Get user by id
+GET {{host}}/api/users/1
+X-Api-Key: {{apiKey}}
+
+### Create a user
+POST {{host}}/api/users
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Grace Hopper",
+  "email": "grace@example.com",
+  "age": 45
+}
+
+### Create a user with invalid data (returns 400)
+POST {{host}}/api/users
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "A",
+  "email": "not-an-email",
+  "age": 999
+}
+
+### Update a user (PUT)
+PUT {{host}}/api/users/1
+X-Api-Key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada.lovelace@example.com",
+  "age": 37
+}
+
+### Delete a user
+DELETE {{host}}/api/users/2
+X-Api-Key: {{apiKey}}
+
+### Missing API key (returns 401)
+GET {{host}}/api/users
